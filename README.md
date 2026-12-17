@@ -21,6 +21,7 @@ npm run build
 | Textos de servicios y secciones | `app/page.tsx` |
 | Textos de las seis estaciones | `components/MachineTour.tsx` |
 | Prueba de logo (panel y lectura de la imagen) | `components/BrandStudio.tsx`, `lib/brand.ts` |
+| Respuestas del asistente | `lib/assistant.ts` |
 | Modelo 3D de la envasadora | `lib/machine.ts` |
 | Colores y diseño | `app/globals.css` |
 | Videos de planta | `public/video/` |

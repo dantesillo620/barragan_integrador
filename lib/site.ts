@@ -11,6 +11,16 @@ export const site = {
     : "http://localhost:3000",
 };
 
+/** Opciones del formulario y del asistente. */
+export const NEEDS = [
+  "Envasadora de paletas",
+  "Migración de FlowPack a servomotores",
+  "Otra máquina a la medida",
+  "Automatizar un proceso",
+  "Integración electrónica",
+  "Maquinado de precisión",
+];
+
 export const telHref = `tel:+${site.phoneIntl}`;
 export const whatsappHref = (text: string) =>
   `https://wa.me/${site.phoneIntl}?text=${encodeURIComponent(text)}`;

@@ -1,3 +1,4 @@
+import { Assistant } from "@/components/Assistant";
 import { Clip } from "@/components/Clip";
 import { FlowPack } from "@/components/FlowPack";
 import { Logo } from "@/components/Logo";
@@ -13,8 +14,6 @@ const SERVICES = [
   ["Maquinado de precisión", "Piezas y refacciones a la medida, como los rodillos con cavidades de la envasadora."],
   ["Envasado industrial", "Líneas que alimentan, envuelven, sellan y cortan al ritmo de tu producción."],
 ];
-
-const CLIENTS = ["Dulces Vero", "De la Rosa", "Una fábrica de palanquetas"];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -52,6 +51,17 @@ export default function Page() {
           <a href="#planta">En planta</a>
           <a href="#contacto">Contacto</a>
         </nav>
+        <button type="button" className="ask-top" popoverTarget="asistente" aria-label="Abrir asistente">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path
+              d="M4 4.5h16v11.5h-8.5L7 20v-4H4z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
         <a className="btn small" href={whatsappHref(HELLO)} target="_blank" rel="noopener">
           Cotizar
         </a>
@@ -127,29 +137,6 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="experiencia" className="about">
-          <div className="wrap split">
-            <div>
-              <h2>Experiencia en la industria del dulce</h2>
-              <p className="lead">
-                Daniel Barragán, ingeniero en electrónica, fabrica máquinas nuevas y actualiza las que ya están
-                trabajando en fábricas de dulces. Conoce de cerca cómo operan sus líneas.
-              </p>
-              <p className="lead">
-                Su taller está en {site.city}, {site.state}.
-              </p>
-            </div>
-            <div>
-              <h3 id="clientes">Ha hecho máquinas y actualizaciones para</h3>
-              <ul aria-labelledby="clientes">
-                {CLIENTS.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
         <section id="contacto" className="contact">
           <div className="wrap split">
             <div>
@@ -180,6 +167,7 @@ export default function Page() {
           <p>El modelo 3D es ilustrativo.</p>
         </div>
       </footer>
+      <Assistant />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

@@ -1,15 +1,6 @@
 "use client";
 
-import { mailHref, whatsappHref } from "@/lib/site";
-
-const NEEDS = [
-  "Envasadora de paletas",
-  "Migración de FlowPack a servomotores",
-  "Otra máquina a la medida",
-  "Automatizar un proceso",
-  "Integración electrónica",
-  "Maquinado de precisión",
-];
+import { NEEDS, mailHref, whatsappHref } from "@/lib/site";
 
 /** No guarda nada: arma el mensaje y lo abre en WhatsApp o en el correo del cliente. */
 export function QuoteForm() {
