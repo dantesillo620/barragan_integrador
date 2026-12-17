@@ -6,7 +6,7 @@ import "./globals.css";
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font", display: "swap" });
 
 const description =
-  "Diseño, fabricación y automatización de maquinaria industrial. Conoce nuestra envasadora de paletas en 3D, estación por estación.";
+  "Diseño, fabricación y automatización de maquinaria industrial. Migración de máquinas FlowPack a servomotores y envasadora de paletas en 3D.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

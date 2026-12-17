@@ -1,4 +1,5 @@
 import { Clip } from "@/components/Clip";
+import { FlowPack } from "@/components/FlowPack";
 import { Logo } from "@/components/Logo";
 import { MachineTour } from "@/components/MachineTour";
 import { QuoteForm } from "@/components/QuoteForm";
@@ -6,6 +7,7 @@ import { mailHref, site, telHref, whatsappHref } from "@/lib/site";
 
 const SERVICES = [
   ["Diseño y fabricación", "Máquinas hechas para tu producto, desde el primer plano hasta dejarlas trabajando."],
+  ["Migración de FlowPack", "Modernizamos máquinas antiguas: servomotores y control nuevos en toda la máquina."],
   ["Automatización", "Convertimos pasos manuales en procesos continuos, con sensores, motores y control coordinados."],
   ["Integración electrónica", "Tableros, control y potencia que se entienden entre sí y con los equipos que ya tienes."],
   ["Maquinado de precisión", "Piezas y refacciones a la medida, como los rodillos con cavidades de la envasadora."],
@@ -30,6 +32,7 @@ const jsonLd = {
   founder: { "@type": "Person", name: "Daniel Barragán", jobTitle: "Ingeniero en electrónica" },
 };
 
+const FLOWPACK = "Hola, tengo una máquina FlowPack y quiero modernizarla con servomotores.";
 const HELLO = "Hola, vi la página de Barragán Integrador y quiero una cotización.";
 
 export default function Page() {
@@ -43,6 +46,7 @@ export default function Page() {
           <Logo className="logo" />
         </a>
         <nav aria-label="Principal">
+          <a href="#flowpack">FlowPack</a>
           <a href="#servicios">Servicios</a>
           <a href="#planta">En planta</a>
           <a href="#contacto">Contacto</a>
@@ -103,6 +107,24 @@ export default function Page() {
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+
+        <section id="flowpack" className="flowpack">
+          <div className="wrap">
+            <div className="fp-head">
+              <div>
+                <h2>Tu FlowPack antigua, con servomotores</h2>
+                <p className="lead">
+                  Migramos máquinas FlowPack de sistemas viejos a servomotores. Conservas tu máquina y
+                  actualizamos todo lo que la mueve y la controla.
+                </p>
+              </div>
+              <a className="btn" href={whatsappHref(FLOWPACK)} target="_blank" rel="noopener">
+                Cotizar mi migración
+              </a>
+            </div>
+            <FlowPack />
           </div>
         </section>
 

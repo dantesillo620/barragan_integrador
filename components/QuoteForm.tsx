@@ -4,6 +4,7 @@ import { mailHref, whatsappHref } from "@/lib/site";
 
 const NEEDS = [
   "Envasadora de paletas",
+  "Migración de FlowPack a servomotores",
   "Otra máquina a la medida",
   "Automatizar un proceso",
   "Integración electrónica",
