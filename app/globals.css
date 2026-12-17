@@ -255,6 +255,107 @@ a {
   font-size: 1rem;
   letter-spacing: 0;
 }
+/* sin esto el navegador mueve el scroll al crecer el panel y esconde los botones */
+#tu-logo {
+  overflow-anchor: none;
+}
+.studio h2 {
+  font-size: 1.7rem;
+}
+.studio .drop {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 1.1rem;
+  padding: 0.85rem 1rem;
+  border: 2px dashed var(--trace);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.drop[data-over="true"] {
+  background: #e6f3e1;
+}
+.drop:focus-within {
+  outline: 3px solid #1c1ae0;
+  outline-offset: 3px;
+}
+.drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop span {
+  color: var(--muted);
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio .error {
+  margin-top: 0.6rem;
+  color: var(--red-deep);
+  font-weight: 550;
+}
+.studio .error:empty {
+  display: none;
+}
+.studio .speeds {
+  margin-top: 0.9rem;
+}
+.studio .speeds button {
+  flex: 1;
+  padding-inline: 0.4rem;
+}
+.studio-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+}
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.swatch input {
+  width: 2.75rem;
+  height: 2.25rem;
+  padding: 2px;
+  border: 1px solid #75837e;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.text-btn {
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.studio-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.studio-actions .btn {
+  padding-inline: 0.5rem;
+}
+.studio .note {
+  font-size: 0.95rem;
+}
+
 .hero {
   min-height: 100vh;
   min-height: 100svh;
@@ -789,6 +890,23 @@ a {
     width: 100%;
     margin: 0;
     padding: 1.25rem;
+  }
+  /* deja ver los empaques arriba mientras se ajusta el diseño */
+  .studio.card {
+    padding: 1rem;
+  }
+  .studio h2 {
+    font-size: 1.4rem;
+  }
+  .studio[data-ready="true"] .intro {
+    display: none;
+  }
+  .studio p {
+    margin-top: 0.4rem;
+  }
+  .studio .drop {
+    margin-top: 0.7rem;
+    padding-block: 0.6rem;
   }
   .hero {
     align-items: flex-end;

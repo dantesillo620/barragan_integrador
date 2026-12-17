@@ -38,6 +38,7 @@ export default function Page() {
           <Logo className="logo" />
         </a>
         <nav aria-label="Principal">
+          <a href="#tu-logo">Prueba tu logo</a>
           <a href="#flowpack">FlowPack</a>
           <a href="#servicios">Servicios</a>
           <a href="#planta">En planta</a>
@@ -54,7 +55,7 @@ export default function Page() {
             <h1>Fabricamos la máquina que tu línea necesita</h1>
             <p>
               Diseño, electrónica y maquinado con un mismo equipo. Esta es nuestra envasadora de paletas:
-              baja y recórrela estación por estación.
+              baja para recorrerla por estaciones o <a href="#tu-logo">pruébala con tu logo</a>.
             </p>
             <div className="actions">
               <a className="btn" href={whatsappHref(HELLO)} target="_blank" rel="noopener">

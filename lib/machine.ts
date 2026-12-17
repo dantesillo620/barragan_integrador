@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { DEFAULT_FILM, type Brand } from "./brand";
 import {
   LOGO_BLUE,
   LOGO_GREEN,
@@ -63,6 +64,7 @@ const VIEWS: View[] = [
   { target: [2.0, 1.1, 0], az: -0.12, el: 0.42, dist: 9.5, shift: [-0.17, 0] },
   { target: [4.7, 1.2, 0], az: 0.5, el: 0.36, dist: 9.5, shift: [-0.17, 0] },
   { target: [7.7, 0.1, 0], az: 0.5, el: 0.34, dist: 13, shift: [-0.17, 0] },
+  { target: [6.5, 1.15, 0], az: 0.3, el: 0.14, dist: 7.6, shift: [-0.17, 0] },
 ];
 const SEAL_VIEW = 4;
 
@@ -72,6 +74,10 @@ export type Machine = {
   setPaused(paused: boolean): void;
   setVisible(visible: boolean): void;
   drag(dx: number, dy: number): void;
+  /** Imprime el diseño del cliente en toda la pelicula. */
+  setBrand(brand: Brand): void;
+  /** Imagen cuadrada de los empaques terminados. */
+  snapshot(): Promise<Blob | null>;
   dispose(): void;
 };
 
@@ -127,16 +133,29 @@ function canvas2d(w: number, h: number) {
  * Pelicula impresa, un paso de largo por dos caras de ancho. El doblez va al
  * centro: la mitad inferior es el frente; la superior, el reverso girado 180.
  */
-function filmTexture() {
-  const w = 512;
-  const h = Math.round(w * 2 * BAG_H);
-  const { canvas, ctx } = canvas2d(w, h);
-  ctx.fillStyle = "#f8f9f9";
+function printFilm(ctx: CanvasRenderingContext2D, brand: Brand) {
+  const { width: w, height: h } = ctx.canvas;
+  const faceH = h / 2;
+  ctx.fillStyle = brand.film;
   ctx.fillRect(0, 0, w, h);
   const face = () => {
-    drawLogo(ctx, w / 2, h / 4, w * 0.66);
+    const { art, fit } = brand;
+    if (!art) drawLogo(ctx, w / 2, faceH / 2, w * 0.66);
+    else {
+      const img = fit === "cover" ? art.full : art.logo;
+      const k =
+        fit === "cover"
+          ? Math.max(w / img.width, faceH / img.height)
+          : Math.min((w * 0.72) / img.width, (faceH * 0.5) / img.height);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, faceH);
+      ctx.clip();
+      ctx.drawImage(img, (w - img.width * k) / 2, (faceH - img.height * k) / 2, img.width * k, img.height * k);
+      ctx.restore();
+    }
     ctx.fillStyle = "#15201b"; // marca de registro para la fotocelda
-    ctx.fillRect(w - 26, h / 2 - 46, 10, 34);
+    ctx.fillRect(w * 0.95, faceH - w * 0.09, w * 0.02, w * 0.066);
   };
   ctx.save();
   ctx.translate(0, h / 2);
@@ -147,10 +166,6 @@ function filmTexture() {
   ctx.rotate(Math.PI);
   face();
   ctx.restore();
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  return tex;
 }
 
 /** Relieve del empaque sellado: estrias horizontales y arrugas radiales en la paleta. */
@@ -416,7 +431,11 @@ export function createMachine(canvas: HTMLCanvasElement, reducedMotion: boolean)
     side: THREE.DoubleSide,
   });
 
-  const printTex = filmTexture();
+  const filmCtx = canvas2d(768, Math.round(768 * 2 * BAG_H)).ctx;
+  printFilm(filmCtx, { art: null, fit: "logo", film: DEFAULT_FILM });
+  const printTex = new THREE.CanvasTexture(filmCtx.canvas);
+  printTex.colorSpace = THREE.SRGBColorSpace;
+  printTex.wrapS = THREE.RepeatWrapping;
   printTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const movingTex = printTex.clone(); // comparte imagen; solo cambia el offset
   const filmMat = std("#e6e9ea", 0, 0.34, { map: movingTex, side: THREE.DoubleSide });
@@ -518,6 +537,7 @@ export function createMachine(canvas: HTMLCanvasElement, reducedMotion: boolean)
   for (const x of [-7.4, -1.5]) box(0.2, 7, 0.2, steel, x, 3.4, -2.05);
   box(6.1, 0.2, 0.2, steel, -4.45, 6.85, -2.05);
 
+  const rollMat = std(DEFAULT_FILM, 0, 0.5);
   const spinners: { obj: THREE.Object3D; rate: number }[] = [];
   const along = (r: number, len: number, seg = 40) =>
     new THREE.CylinderGeometry(r, r, len, seg).rotateX(Math.PI / 2);
@@ -527,8 +547,7 @@ export function createMachine(canvas: HTMLCanvasElement, reducedMotion: boolean)
     scene.add(g);
     const rr = w.r - 0.008;
     if (i === 0) {
-      const roll = std("#f4f5f5", 0, 0.5);
-      add(along(rr, 2.2, 64), roll, 0, 0, 0, g);
+      add(along(rr, 2.2, 64), rollMat, 0, 0, 0, g);
       for (const z of [1.104, -1.104]) {
         const ring = add(new THREE.RingGeometry(0.3, rr, 48), std("#e3e0d8", 0, 0.8), 0, 0, z, g);
         if (z < 0) ring.rotation.y = Math.PI;
@@ -1073,6 +1092,41 @@ export function createMachine(canvas: HTMLCanvasElement, reducedMotion: boolean)
     drag(dx, dy) {
       goal.yaw = clamp(goal.yaw - dx * 0.005, -1.3, 1.3);
       goal.pitch = clamp(goal.pitch + dy * 0.004, -0.4, 0.7);
+    },
+    setBrand(brand) {
+      printFilm(filmCtx, brand);
+      // comparten imagen, pero cada textura lleva su propia version
+      printTex.needsUpdate = true;
+      movingTex.needsUpdate = true;
+      rollMat.color.set(brand.film);
+      dirty = true;
+    },
+    snapshot() {
+      const side = 1200;
+      const view = VIEWS[VIEWS.length - 1];
+      renderer.setPixelRatio(1);
+      renderer.setSize(side, side, false);
+      camera.clearViewOffset();
+      camera.aspect = 1;
+      camera.updateProjectionMatrix();
+      tgt.set(...view.target);
+      camera.position.setFromSphericalCoords(view.dist * 1.12, Math.PI / 2 - view.el, view.az).add(tgt);
+      camera.lookAt(tgt);
+      renderer.render(scene, camera);
+
+      const { canvas: out, ctx } = canvas2d(side, side);
+      ctx.fillStyle = "#eef1f1";
+      ctx.fillRect(0, 0, side, side);
+      ctx.drawImage(canvas, 0, 0, side, side);
+      ctx.fillStyle = "#fbfcfc";
+      ctx.fillRect(0, side - 130, side, 130);
+      drawLogo(ctx, 190, side - 65, 260);
+
+      // deja la vista en pantalla como estaba, antes del siguiente cuadro
+      resize();
+      placeCamera();
+      renderer.render(scene, camera);
+      return new Promise((done) => out.toBlob(done, "image/png"));
     },
     dispose() {
       renderer.setAnimationLoop(null);

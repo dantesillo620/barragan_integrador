@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { BrandStudio } from "@/components/BrandStudio";
+import type { Brand } from "@/lib/brand";
 import type { Machine } from "@/lib/machine";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -41,6 +43,9 @@ const STATIONS = [
   },
 ];
 
+/** Paradas despues de la portada: las estaciones y la prueba de logo. */
+const STOPS = [...STATIONS.map(({ id, name }) => ({ id, name })), { id: "tu-logo", name: "Pruébala con tu logo" }];
+
 const SPEEDS = [
   { label: "Lento", value: 0.25 },
   { label: "Normal", value: 0.8 },
@@ -52,6 +57,7 @@ export function MachineTour({ children }: { children: React.ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const machine = useRef<Machine | null>(null);
   const progress = useRef(0);
+  const brand = useRef<Brand | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState(SPEEDS[1].value);
@@ -69,6 +75,7 @@ export function MachineTour({ children }: { children: React.ReactNode }) {
         if (cancelled) return;
         const m = createMachine(el, reduced);
         m.setProgress(progress.current);
+        if (brand.current) m.setBrand(brand.current);
         machine.current = m;
         setStatus("ready");
       })
@@ -98,8 +105,8 @@ export function MachineTour({ children }: { children: React.ReactNode }) {
         onUpdate: ({ progress: p }) => {
           progress.current = p;
           machine.current?.setProgress(p);
-          const at = p * STATIONS.length;
-          fill(gsap.utils.clamp(0, 1, (at - 1) / (STATIONS.length - 1)));
+          const at = p * STOPS.length;
+          fill(gsap.utils.clamp(0, 1, (at - 1) / (STOPS.length - 1)));
           setActive(Math.round(at));
         },
       });
@@ -172,11 +179,11 @@ export function MachineTour({ children }: { children: React.ReactNode }) {
             <span className="hint">Arrastra para girarla</span>
           </div>
         ) : null}
-        <nav className="rail" aria-label="Estaciones de la máquina" data-on={active > 0}>
+        <nav className="rail" aria-label="Recorrido de la máquina" data-on={active > 0}>
           <span className="rail-line">
             <span className="rail-fill" />
           </span>
-          {STATIONS.map((s, i) => (
+          {STOPS.map((s, i) => (
             <a key={s.id} href={`#${s.id}`} data-done={active > i} aria-current={active === i + 1 ? "step" : undefined}>
               <span className="rail-name">{s.name}</span>
             </a>
@@ -197,6 +204,17 @@ export function MachineTour({ children }: { children: React.ReactNode }) {
             </div>
           </article>
         ))}
+        {status !== "failed" ? (
+          <div id="tu-logo" className="step">
+            <BrandStudio
+              onChange={(next) => {
+                brand.current = next;
+                machine.current?.setBrand(next);
+              }}
+              onSnapshot={async () => machine.current?.snapshot() ?? null}
+            />
+          </div>
+        ) : null}
       </div>
     </section>
   );
