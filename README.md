@@ -1,2 +1,29 @@
-# barragan_integrador
+# Barragán Integrador
+
 Plataforma web de Barragán Integrador, especializada en el diseño, fabricación y automatización de maquinaria industrial, integración de sistemas electrónicos y servicios de maquinado de precisión, con enfoque en soluciones personalizadas para procesos productivos y envasado industrial.
+
+Sitio: https://barragan-integrador.vercel.app
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm run build
+```
+
+## Dónde está cada cosa
+
+| Qué quieres cambiar | Archivo |
+| --- | --- |
+| Teléfono, correo y nombre | `lib/site.ts` |
+| Textos de servicios, datos técnicos y secciones | `app/page.tsx` |
+| Textos de las seis estaciones | `components/MachineTour.tsx` |
+| Modelo 3D de la envasadora | `lib/machine.ts` |
+| Colores y diseño | `app/globals.css` |
+| Videos de planta | `public/video/` |
+
+En el modelo 3D todo depende de una sola variable, `phase` (pasos de cadena avanzados). Las medidas
+principales están al inicio de `lib/machine.ts`: número de cavidades (`POCKETS`), cuchillas (`BLADES`)
+y posición del sellado y del corte.

@@ -1,0 +1,16 @@
+export const site = {
+  name: "Barragán Integrador",
+  engineer: "Ing. Daniel Barragán",
+  phone: "33 3190 6359",
+  phoneIntl: "523331906359",
+  email: "elingebarragan@gmail.com",
+  url: process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000",
+};
+
+export const telHref = `tel:+${site.phoneIntl}`;
+export const whatsappHref = (text: string) =>
+  `https://wa.me/${site.phoneIntl}?text=${encodeURIComponent(text)}`;
+export const mailHref = (subject: string, body: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
