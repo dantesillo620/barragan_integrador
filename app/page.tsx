@@ -4,7 +4,6 @@ import { FlowPack } from "@/components/FlowPack";
 import { Logo } from "@/components/Logo";
 import { MachineTour } from "@/components/MachineTour";
 import { QuoteForm } from "@/components/QuoteForm";
-import { Servo } from "@/components/Servo";
 import { blankMessage, HELLO } from "@/lib/message";
 import { mailHref, site, telHref, whatsappHref } from "@/lib/site";
 
@@ -57,9 +56,6 @@ export default function Page() {
           <a href="#planta">En planta</a>
           <a href="#contacto">Contacto</a>
         </nav>
-        <button type="button" className="ask-top" popoverTarget="asistente" aria-label="Pregúntale a Servo">
-          <Servo />
-        </button>
         <a className="btn small" href={whatsappHref(HELLO)} target="_blank" rel="noopener">
           Cotizar
         </a>

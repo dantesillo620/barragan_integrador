@@ -102,9 +102,9 @@ export function Assistant() {
 
   return (
     <>
-      <button type="button" className="ask-float" popoverTarget="asistente">
+      <button type="button" className="ask-float" popoverTarget="asistente" aria-label="Pregúntale a Servo">
         <Servo />
-        Pregúntale a Servo
+        <span>Pregúntale a Servo</span>
       </button>
       <div
         ref={panel}
