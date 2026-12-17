@@ -1,6 +1,8 @@
 export const site = {
   name: "Barragán Integrador",
   engineer: "Ing. Daniel Barragán",
+  city: "Guadalajara",
+  state: "Jalisco",
   phone: "33 3190 6359",
   phoneIntl: "523331906359",
   email: "elingebarragan@gmail.com",

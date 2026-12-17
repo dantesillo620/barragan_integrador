@@ -64,7 +64,8 @@ a {
   outline-offset: 3px;
   border-radius: 4px;
 }
-.plant :focus-visible {
+.plant :focus-visible,
+.about :focus-visible {
   outline-color: #fff;
 }
 
@@ -771,6 +772,40 @@ a {
   transform: scaleX(-1);
 }
 
+/* experiencia */
+.about {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  background: var(--mask);
+  color: var(--silk);
+}
+.about .lead {
+  color: #b9d1c5;
+}
+.about h3 {
+  font-size: 1.0625rem;
+  font-stretch: 100%;
+  font-weight: 550;
+  letter-spacing: 0;
+  color: #b9d1c5;
+}
+.about ul {
+  list-style: none;
+  margin-top: 0.75rem;
+  padding: 0;
+}
+.about li {
+  padding-block: 1rem;
+  border-top: 1px solid var(--mask-line);
+  font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.1rem);
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.about li:last-child {
+  border-bottom: 1px solid var(--mask-line);
+}
+
 /* contacto */
 .contact {
   padding-block: clamp(4.5rem, 9vw, 8rem);
@@ -843,7 +878,7 @@ a {
   padding-block: 0.4rem;
   text-underline-offset: 0.25em;
 }
-.plate-row:nth-of-type(1) {
+.plate-row:not(:has(a)) {
   padding-block: 0.75rem;
 }
 

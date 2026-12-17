@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import { site } from "@/lib/site";
@@ -6,11 +7,11 @@ import "./globals.css";
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font", display: "swap" });
 
 const description =
-  "Diseño, fabricación y automatización de maquinaria industrial. Migración de máquinas FlowPack a servomotores y envasadora de paletas en 3D.";
+  "Diseño, fabricación y automatización de maquinaria industrial en Guadalajara. Migración de máquinas FlowPack a servomotores y envasadora de paletas en 3D.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Barragán Integrador | Maquinaria industrial y envasado",
+  title: "Barragán Integrador | Maquinaria industrial en Guadalajara",
   description,
   alternates: { canonical: "/" },
   openGraph: {
@@ -29,7 +30,10 @@ export const viewport: Viewport = { themeColor: "#eef1f1" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-MX" className={archivo.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

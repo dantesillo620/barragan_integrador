@@ -14,6 +14,8 @@ const SERVICES = [
   ["Envasado industrial", "Líneas que alimentan, envuelven, sellan y cortan al ritmo de tu producción."],
 ];
 
+const CLIENTS = ["Dulces Vero", "De la Rosa", "Fábricas de palanquetas"];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -21,6 +23,12 @@ const jsonLd = {
   url: site.url,
   email: site.email,
   telephone: `+${site.phoneIntl}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.city,
+    addressRegion: site.state,
+    addressCountry: "MX",
+  },
   founder: { "@type": "Person", name: "Daniel Barragán", jobTitle: "Ingeniero en electrónica" },
 };
 
@@ -54,7 +62,7 @@ export default function Page() {
           <div className="hero-copy">
             <h1>Fabricamos la máquina que tu línea necesita</h1>
             <p>
-              Diseño, electrónica y maquinado con un mismo equipo. Esta es nuestra envasadora de paletas:
+              Diseño, electrónica y maquinado con un mismo equipo, en Guadalajara. Esta es nuestra envasadora de paletas:
               baja para recorrerla por estaciones o <a href="#tu-logo">pruébala con tu logo</a>.
             </p>
             <div className="actions">
@@ -119,6 +127,29 @@ export default function Page() {
           </div>
         </section>
 
+        <section id="experiencia" className="about">
+          <div className="wrap split">
+            <div>
+              <h2>Experiencia en la industria del dulce</h2>
+              <p className="lead">
+                Daniel Barragán, ingeniero en electrónica, ha trabajado con muchas fábricas de dulces.
+                Conoce de cerca cómo trabajan sus líneas.
+              </p>
+              <p className="lead">
+                Su taller está en {site.city}, {site.state}.
+              </p>
+            </div>
+            <div>
+              <h3 id="clientes">Ha trabajado con</h3>
+              <ul aria-labelledby="clientes">
+                {CLIENTS.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section id="contacto" className="contact">
           <div className="wrap split">
             <div>
@@ -129,6 +160,9 @@ export default function Page() {
             <address className="plate">
               <Logo className="plate-logo" />
               <p className="plate-row">{site.engineer}</p>
+              <p className="plate-row">
+                {site.city}, {site.state}
+              </p>
               <p className="plate-row">
                 <a href={telHref}>{site.phone}</a>
               </p>
