@@ -14,7 +14,7 @@ const SERVICES = [
   ["Envasado industrial", "Líneas que alimentan, envuelven, sellan y cortan al ritmo de tu producción."],
 ];
 
-const CLIENTS = ["Dulces Vero", "De la Rosa", "Fábricas de palanquetas"];
+const CLIENTS = ["Dulces Vero", "De la Rosa", "Una fábrica de palanquetas"];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -132,15 +132,15 @@ export default function Page() {
             <div>
               <h2>Experiencia en la industria del dulce</h2>
               <p className="lead">
-                Daniel Barragán, ingeniero en electrónica, ha trabajado con muchas fábricas de dulces.
-                Conoce de cerca cómo trabajan sus líneas.
+                Daniel Barragán, ingeniero en electrónica, fabrica máquinas nuevas y actualiza las que ya están
+                trabajando en fábricas de dulces. Conoce de cerca cómo operan sus líneas.
               </p>
               <p className="lead">
                 Su taller está en {site.city}, {site.state}.
               </p>
             </div>
             <div>
-              <h3 id="clientes">Ha trabajado con</h3>
+              <h3 id="clientes">Ha hecho máquinas y actualizaciones para</h3>
               <ul aria-labelledby="clientes">
                 {CLIENTS.map((c) => (
                   <li key={c}>{c}</li>
