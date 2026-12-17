@@ -18,7 +18,7 @@ npm run build
 | Qué quieres cambiar | Archivo |
 | --- | --- |
 | Teléfono, correo y nombre | `lib/site.ts` |
-| Textos de servicios, datos técnicos y secciones | `app/page.tsx` |
+| Textos de servicios y secciones | `app/page.tsx` |
 | Textos de las seis estaciones | `components/MachineTour.tsx` |
 | Modelo 3D de la envasadora | `lib/machine.ts` |
 | Colores y diseño | `app/globals.css` |

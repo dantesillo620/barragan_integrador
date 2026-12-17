@@ -14,14 +14,6 @@ const SERVICES = [
   ["Envasado industrial", "Líneas que alimentan, envuelven, sellan y cortan al ritmo de tu producción."],
 ];
 
-const SPECS = [
-  ["Producto", "Paletas con palito"],
-  ["Alimentación", "220 VAC, 3 fases"],
-  ["Potencia", "1 HP"],
-  ["Empaque", "Película impresa en rollo"],
-  ["Patente", "En trámite"],
-];
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -84,29 +76,6 @@ export default function Page() {
               <Clip src="corte" title="Corte" text="Las cuchillas giran dentro de la guarda y separan cada empaque." />
               <Clip src="salida" title="Salida" text="Las paletas terminadas avanzan en sus portadores hasta la charola." />
             </div>
-          </div>
-        </section>
-
-        <section className="series">
-          <div className="wrap split">
-            <div>
-              <h2>Ahora, en serie</h2>
-              <p className="lead">
-                La envasadora ya trabaja en planta. El siguiente paso es fabricarla en serie, configurada
-                para el tamaño de tu paleta, tu película y tu ritmo de producción.
-              </p>
-              <a className="btn" href="#contacto">
-                Pedir una para mi planta
-              </a>
-            </div>
-            <dl className="specs">
-              {SPECS.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 

@@ -443,35 +443,11 @@ a {
   margin-top: 0.35rem;
 }
 
-/* en serie */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(2.5rem, 6vw, 6rem);
   align-items: start;
-}
-.series {
-  padding-block: clamp(4.5rem, 9vw, 8rem);
-}
-.series .btn {
-  margin-top: 2rem;
-}
-.specs > div {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: 1rem;
-  padding-block: 0.95rem;
-  border-bottom: 1px solid var(--line);
-}
-.specs > div:first-child {
-  border-top: 1px solid var(--line);
-}
-.specs dt {
-  color: var(--muted);
-}
-.specs dd {
-  margin: 0;
-  font-weight: 600;
 }
 
 /* migracion FlowPack */
