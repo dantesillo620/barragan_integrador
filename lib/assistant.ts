@@ -1,3 +1,4 @@
+import { cleanName, quoteMessage, type Row } from "./message";
 import { NEEDS, site } from "./site";
 
 /**
@@ -9,11 +10,12 @@ export type Action =
   | { label: string; need: string }
   | { label: string; say: string }
   | { label: string; href: string }
+  | { label: string; back: true }
   | { label: string; send: "whatsapp" | "correo" };
-export type Reply = { text: string; actions: Action[] };
+export type Reply = { text: string; actions: Action[]; mood?: "happy" | "unsure"; card?: Draft };
 
-/** Cotizacion a medio llenar: una respuesta por pregunta. */
-export type Draft = { need: string; answers: string[] };
+/** Cotizacion a medio llenar: una respuesta por pregunta, null si falta. */
+export type Draft = { need: string; answers: (string | null)[]; before?: string };
 
 type Topic = "menu" | "cotizar" | "flowpack" | "envasadora" | "servicios" | "precio" | "ubicacion";
 
@@ -34,10 +36,10 @@ const MENU: Action[] = [
 
 const TOPICS: Record<Topic, Reply> = {
   menu: {
-    text: "Hola. Soy el asistente automático de Barragán Integrador. Elige un tema o escribe tu pregunta.",
+    text: "¡Hola! Soy Servo, el asistente automático de Barragán Integrador. Te ayudo con tus dudas o armamos juntos tu cotización. ¿Por dónde empezamos?",
     actions: MENU,
   },
-  cotizar: { text: "¿Qué necesitas?", actions: NEEDS.map((need) => ({ label: need, need })) },
+  cotizar: { text: "Con gusto. Son cinco preguntas rápidas. ¿Qué necesitas?", actions: NEEDS.map((need) => ({ label: need, need })) },
   flowpack: {
     text: "Migramos máquinas FlowPack antiguas a servomotores. Conservas tu máquina y actualizamos todo lo que la mueve y la controla.",
     actions: [MIGRATE, { label: "Ver la comparación", href: "#flowpack" }],
@@ -89,14 +91,15 @@ const ASK_ENGINEER: Reply = {
   actions: [WHATSAPP, QUOTE],
 };
 const UNKNOWN: Reply = {
-  text: "No tengo esa respuesta. Puedes mandarle tu pregunta al ingeniero o elegir un tema.",
+  text: "Esa no me la sé. Puedes mandarle tu pregunta al ingeniero o elegir un tema.",
+  mood: "unsure",
   actions: [WHATSAPP, ...MENU.slice(0, 4)],
 };
 
 /** Va de lo especifico a lo general: gana la primera que coincide. */
 const RULES: [RegExp, Reply][] = [
   [/robot|\bbot\b|inteligencia artificial|\bia\b|eres (una )?(persona|real|humano)/, {
-    text: "Soy un asistente automático con respuestas preparadas. Si prefieres hablar con una persona, escríbele al ingeniero.",
+    text: "Sí, soy Servo, un asistente automático con respuestas preparadas. Si prefieres hablar con una persona, escríbele al ingeniero.",
     actions: [WHATSAPP, ...MENU.slice(0, 2)],
   }],
   [/garanti|cuanto (se )?(tarda|tiempo|demora)|tiempo de entrega|tiempos|\bplazo|factura|anticipo|financia|credito|meses|formas? de pago|como (se )?paga|repara|descomp|falla|no (sirve|funciona|jala|prende)|mantenimiento|visita|instala|capacita|\bexporta/, ASK_ENGINEER],
@@ -110,7 +113,7 @@ const RULES: [RegExp, Reply][] = [
   [/cotiz|comprar|me interesa/, TOPICS.cotizar],
   [/servicio|que hacen|que ofrecen|a que se dedican/, TOPICS.servicios],
   [/automati|maquina|empac|empaqu|envas|sella|linea|produccion|producto/, CUSTOM],
-  [/^(muchas )?gracias|^(ok|perfecto|excelente|vale|sale)\b/, { text: "Con gusto. ¿Te ayudo con algo más?", actions: MENU.slice(0, 3) }],
+  [/^(muchas )?gracias|^(ok|perfecto|excelente|vale|sale)\b/, { text: "¡Con gusto! ¿Te ayudo con algo más?", mood: "happy", actions: MENU.slice(0, 3) }],
   [/^(hola|buen|que tal|saludos|menu|ayuda|info)/, TOPICS.menu],
 ];
 
@@ -132,55 +135,92 @@ export const WELCOME = TOPICS.menu;
 export const topic = (t: Topic) => TOPICS[t];
 export const answer = (text: string) => match(text) ?? UNKNOWN;
 
-type Question = { label: string; text: string; quick?: string };
+type Question = { label: string; text: string; quick?: string[] };
 
+const SKIP = "No lo sé";
+const NAME: Question = { label: "Nombre", text: "Por último, ¿cómo te llamas o de qué empresa eres?" };
+const CITY = (text: string): Question => ({ label: "Ciudad", text, quick: ["Guadalajara", "Zapopan", "Tlaquepaque"] });
+const PRODUCT = (text: string): Question => ({ label: "Producto", text, quick: ["Dulces", "Galletas", "Pan", "Chocolates"] });
+
+/** El nombre va siempre al final. */
 function questions(need: string): Question[] {
   if (need === FLOWPACK)
     return [
-      { label: "Máquina", text: "¿Qué marca o modelo es tu FlowPack?", quick: "No lo sé" },
-      { label: "Producto", text: "¿Qué producto empacas?" },
-      { label: "Ciudad", text: "¿En qué ciudad está la máquina?" },
+      { label: "Máquina", text: "Va. ¿Qué marca o modelo es tu FlowPack?", quick: [SKIP] },
+      PRODUCT("¿Qué producto empacas en ella?"),
+      {
+        label: "Quiero mejorar",
+        text: "¿Qué es lo que más te urge mejorar?",
+        quick: ["Velocidad", "Cambios de medida", "Fallas seguidas", "Refacciones difíciles"],
+      },
+      CITY("¿En qué ciudad está la máquina?"),
+      NAME,
     ];
   if (need === PART)
     return [
-      { label: "Pieza", text: "¿Qué pieza necesitas y para qué máquina es?" },
-      { label: "Cantidad", text: "¿Cuántas piezas necesitas?", quick: "No lo sé" },
-      { label: "Ciudad", text: "¿En qué ciudad estás?" },
+      { label: "Pieza", text: "Va. ¿Qué pieza necesitas?" },
+      { label: "Máquina", text: "¿Para qué máquina es?", quick: [SKIP] },
+      { label: "Cantidad", text: "¿Cuántas necesitas?", quick: ["1", "2 a 10", "Más de 10", SKIP] },
+      CITY("¿En qué ciudad estás?"),
+      NAME,
     ];
   return [
-    { label: "Producto", text: "¿Qué producto haces o empacas?" },
-    { label: "Ritmo", text: "¿Cuántas piezas por minuto necesitas?", quick: "No lo sé" },
-    { label: "Ciudad", text: "¿En qué ciudad está tu planta?" },
+    PRODUCT("Va. ¿Qué producto haces o empacas?"),
+    { label: "Hoy lo hago", text: "¿Cómo lo haces hoy?", quick: ["A mano", "Con una máquina", "Todavía no empiezo"] },
+    {
+      label: "Piezas por minuto",
+      text: "¿Cuántas piezas por minuto necesitas?",
+      quick: ["Menos de 50", "50 a 100", "Más de 100", SKIP],
+    },
+    CITY("¿En qué ciudad está tu planta?"),
+    NAME,
   ];
 }
 
-export const isComplete = (draft: Draft) => draft.answers.length >= questions(draft.need).length;
+export const start = (need: string): Draft => ({ need, answers: questions(need).map(() => null) });
+export const pending = (draft: Draft) => draft.answers.indexOf(null);
+export const isComplete = (draft: Draft) => pending(draft) < 0;
 
-export const summary = (draft: Draft) =>
-  [
-    `Me interesa: ${draft.need}`,
-    ...questions(draft.need)
-      .slice(0, draft.answers.length)
-      .map((q, i) => `${q.label}: ${draft.answers[i]}`),
-  ].join("\n");
+const put = (draft: Draft, i: number, value: string | null): Draft => ({
+  need: draft.need,
+  answers: draft.answers.map((a, j) => (j === i ? value : a)),
+});
 
-/** Lo que sigue en la cotizacion: la siguiente pregunta o el resumen. */
+/** Vuelve a preguntar un dato ya contestado y recuerda lo que decia. */
+export const change = (draft: Draft, i: number): Draft => ({ ...put(draft, i, null), before: draft.answers[i] ?? undefined });
+export const back = (draft: Draft) => put(draft, pending(draft) - 1, null);
+
+/** Datos de la cotizacion, para la ficha del chat y para el mensaje. */
+export const fields = (draft: Draft): Row[] =>
+  questions(draft.need).map((q, i) => {
+    const value = draft.answers[i] ?? "";
+    return [q.label, value === SKIP ? "Por confirmar" : q === NAME ? cleanName(value) : value];
+  });
+
+export function draftMessage(draft: Draft) {
+  const all = fields(draft);
+  return quoteMessage({ need: draft.need, name: all[all.length - 1][1], details: all.slice(0, -1) });
+}
+
+/** Lo que sigue en la cotizacion: la siguiente pregunta o la ficha completa. */
 export function step(draft: Draft): Reply {
-  if (isComplete(draft))
+  const i = pending(draft);
+  if (i < 0)
     return {
-      text: `Listo, este es tu mensaje:\n\n${summary(draft)}`,
+      text: "¡Quedó! Revisa tus datos y mándaselos al ingeniero. Si tienes fotos o video, adjúntalos en WhatsApp.",
+      mood: "happy",
+      card: draft,
       actions: [
         { label: "Enviar por WhatsApp", send: "whatsapp" },
         { label: "Enviar por correo", send: "correo" },
         { label: "Empezar de nuevo", ask: "cotizar" },
       ],
     };
-  const all = questions(draft.need);
-  const q = all[draft.answers.length];
-  return {
-    text: `${q.text} (${draft.answers.length + 1} de ${all.length})`,
-    actions: [...(q.quick ? [{ label: q.quick, say: q.quick }] : []), { label: "Cancelar", ask: "menu" }],
-  };
+  const q = questions(draft.need)[i];
+  const exit: Action[] = draft.before
+    ? [{ label: "Dejarlo como estaba", say: draft.before }]
+    : [...(i ? [{ label: "Regresar", back: true } as const] : []), { label: "Cancelar", ask: "menu" }];
+  return { text: q.text, actions: [...(q.quick ?? []).map((say) => ({ label: say, say })), ...exit] };
 }
 
 /** Texto libre. A media cotizacion cuenta como respuesta, salvo que sea una pregunta que sabemos contestar. */
@@ -191,6 +231,6 @@ export function respond(text: string, draft: Draft | null): { reply: Reply; draf
     const next = step(draft);
     return { reply: { text: `${aside.text}\n\nSigamos: ${next.text}`, actions: next.actions }, draft };
   }
-  const next = { ...draft, answers: [...draft.answers, text] };
+  const next = put(draft, pending(draft), text);
   return { reply: step(next), draft: next };
 }

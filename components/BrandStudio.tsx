@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ACCEPT, BrandError, DEFAULT_FILM, readBrandArt, type Brand } from "@/lib/brand";
+import { blankMessage } from "@/lib/message";
 import { whatsappHref } from "@/lib/site";
 
 const FITS = [
@@ -133,7 +134,10 @@ export function BrandStudio({ onChange, onSnapshot }: Props) {
               target="_blank"
               rel="noopener"
               href={whatsappHref(
-                "Hola, probé mi logo en la envasadora de paletas de su página y quiero una cotización. Les mando la imagen.",
+                blankMessage(
+                  "Hola, probé mi logo en la envasadora de paletas de su página y quiero una cotización. Adjunto la imagen.",
+                  ["Nombre o empresa", "Piezas por minuto", "Ciudad"],
+                ),
               )}
             >
               Cotizar así

@@ -856,8 +856,11 @@ a {
   z-index: 15;
   right: 1.5rem;
   bottom: 1.5rem;
-  min-height: 3rem;
-  padding: 0.6rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.3rem 1.2rem 0.3rem 0.6rem;
   border: 0;
   border-radius: 6px;
   background: var(--mask);
@@ -902,10 +905,11 @@ a {
 }
 .assistant header {
   flex: none;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.8rem 0.6rem 0.8rem 1.1rem;
+  gap: 0 0.8rem;
+  padding: 0.6rem 0.6rem 0.6rem 0.9rem;
   background: var(--mask);
   color: var(--silk);
 }
@@ -932,6 +936,165 @@ a {
   outline-color: #fff;
   outline-offset: -3px;
 }
+/* avance de la cotizacion: la pista del logo, un pad por dato */
+.chat-steps {
+  grid-column: 1 / -1;
+  display: flex;
+  padding: 0.5rem 0.6rem 0.35rem 0.3rem;
+}
+.chat-steps i {
+  position: relative;
+  flex: 1;
+  height: 1rem;
+}
+.chat-steps i:last-child {
+  flex: none;
+  width: 1rem;
+}
+.chat-steps i::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid #5f8f7c;
+  border-radius: 50%;
+  background: var(--mask);
+  transition: border-color 200ms ease;
+}
+.chat-steps i:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 6.5px;
+  left: 1rem;
+  right: 0;
+  height: 3px;
+  background: #5f8f7c;
+  transition: background-color 200ms ease;
+}
+.chat-steps .done::before {
+  border-color: #62c84a;
+  background: #fff;
+}
+.chat-steps .done:not(:last-child)::after {
+  background: #62c84a;
+}
+.chat-steps .now::before {
+  border-color: #fff;
+}
+
+/* Servo */
+.servo {
+  --screen: #14211c;
+  flex: none;
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: visible;
+}
+.assistant .servo {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+.servo * {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.servo-wire,
+.servo-signal,
+.servo-pad {
+  fill: none;
+  stroke: #62c84a;
+  stroke-width: 3;
+}
+.servo-pad {
+  fill: #fff;
+}
+.servo-signal {
+  stroke: #fff;
+  stroke-dasharray: 5 20;
+  stroke-dashoffset: 5;
+  opacity: 0;
+}
+.servo-shaft {
+  fill: #98a5a1;
+}
+.servo-plate {
+  fill: var(--plate);
+  stroke: #98a5a1;
+  stroke-width: 1.5;
+}
+.servo-rivets {
+  stroke: #6f7c78;
+  stroke-width: 3;
+}
+.servo-screen {
+  fill: var(--screen);
+}
+.servo-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: servo-blink 5.2s linear infinite;
+}
+.servo-eyes circle {
+  fill: #fff;
+  stroke: #62c84a;
+  stroke-width: 2.4;
+}
+.servo-look {
+  transition: transform 160ms var(--ease-out);
+}
+.servo-look path {
+  stroke: var(--screen);
+  stroke-width: 4.4;
+}
+.servo-joy,
+.servo-mouth {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  opacity: 0;
+}
+.servo-joy {
+  stroke: #62c84a;
+  stroke-width: 3;
+}
+.servo[data-mood="idle"] .smile,
+.servo[data-mood="happy"] .smile,
+.servo[data-mood="happy"] .servo-joy,
+.servo[data-mood="thinking"] .flat,
+.servo[data-mood="unsure"] .wavy,
+.servo[data-mood="thinking"] .servo-signal {
+  opacity: 1;
+}
+.servo[data-mood="happy"] .servo-eyes {
+  opacity: 0;
+}
+.servo[data-mood="thinking"] .servo-look {
+  transform: translate(1.2px, -2px) !important;
+}
+.servo[data-mood="thinking"] .servo-signal {
+  animation: servo-signal 420ms linear infinite;
+}
+.servo[data-mood="unsure"] .servo-eyes circle:nth-of-type(2) {
+  r: 3.6px;
+}
+@keyframes servo-blink {
+  0%,
+  96%,
+  100% {
+    transform: none;
+  }
+  98% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes servo-signal {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
 .chat-log {
   flex: 1;
   min-height: 0;
@@ -959,6 +1122,82 @@ a {
   background: var(--mask);
   color: var(--silk);
 }
+/* solo entra el mensaje nuevo */
+.chat-log > :is(p, dl) {
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+@starting-style {
+  .chat-log > :is(p, dl) {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+.chat-log .typing {
+  display: flex;
+  gap: 0.3rem;
+  padding-block: 0.95rem;
+}
+.typing i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--trace);
+  animation: typing 700ms ease-in-out infinite alternate;
+}
+.typing i:nth-child(2) {
+  animation-delay: 140ms;
+}
+.typing i:nth-child(3) {
+  animation-delay: 280ms;
+}
+@keyframes typing {
+  from {
+    opacity: 0.25;
+  }
+}
+.chat-card {
+  align-self: stretch;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+}
+.chat-card > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0.35rem 0.4rem 0.35rem 0.85rem;
+}
+.chat-card > div + div {
+  border-top: 1px solid var(--line);
+}
+.chat-card dt {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.chat-card dd {
+  grid-column: 1;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.chat-card .edit {
+  grid-area: 1 / 2 / span 2;
+  font-weight: 400;
+}
+.chat-card button {
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
 .chat-actions {
   display: flex;
   flex-wrap: wrap;
@@ -979,6 +1218,12 @@ a {
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+}
+.chat-actions .quiet {
+  border-color: transparent;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 .chat-actions .main {
   border-color: var(--red);
@@ -1036,11 +1281,15 @@ a {
     width: 2.75rem;
     height: 2.75rem;
     margin-left: auto;
-    border: 1.5px solid var(--ink);
+    padding: 0;
+    border: 0;
     border-radius: 6px;
-    background: var(--plate);
-    color: var(--ink);
+    background: var(--mask);
     cursor: pointer;
+  }
+  .ask-top .servo {
+    width: 2.3rem;
+    height: 2.3rem;
   }
   .assistant {
     inset: auto 0 0;
@@ -1149,8 +1398,13 @@ a {
     display: none;
   }
   .assistant,
-  .ask-float {
+  .ask-float,
+  .chat-log > :is(p, dl) {
     transform: none !important;
+  }
+  .servo *,
+  .typing i {
+    animation: none !important;
   }
   .btn,
   .controls .play,

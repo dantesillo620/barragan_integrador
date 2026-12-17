@@ -1,5 +1,6 @@
 "use client";
 
+import { forMail, quoteMessage } from "@/lib/message";
 import { NEEDS, mailHref, whatsappHref } from "@/lib/site";
 
 /** No guarda nada: arma el mensaje y lo abre en WhatsApp o en el correo del cliente. */
@@ -10,9 +11,9 @@ export function QuoteForm() {
     const name = String(data.get("nombre")).trim();
     const need = String(data.get("necesidad"));
     const detail = String(data.get("detalle")).trim();
-    const text = `Hola, soy ${name}. Me interesa: ${need}.\n\n${detail}`;
+    const text = quoteMessage({ name, need, note: detail });
     const via = (e.nativeEvent.submitter as HTMLButtonElement | null)?.value;
-    if (via === "correo") window.location.href = mailHref(`Cotización: ${need}`, text);
+    if (via === "correo") window.location.href = mailHref(`Cotización: ${need}`, forMail(text));
     else window.open(whatsappHref(text), "_blank", "noopener");
   };
 

@@ -4,6 +4,8 @@ import { FlowPack } from "@/components/FlowPack";
 import { Logo } from "@/components/Logo";
 import { MachineTour } from "@/components/MachineTour";
 import { QuoteForm } from "@/components/QuoteForm";
+import { Servo } from "@/components/Servo";
+import { blankMessage, HELLO } from "@/lib/message";
 import { mailHref, site, telHref, whatsappHref } from "@/lib/site";
 
 const SERVICES = [
@@ -31,8 +33,12 @@ const jsonLd = {
   founder: { "@type": "Person", name: "Daniel Barragán", jobTitle: "Ingeniero en electrónica" },
 };
 
-const FLOWPACK = "Hola, tengo una máquina FlowPack y quiero modernizarla con servomotores.";
-const HELLO = "Hola, vi la página de Barragán Integrador y quiero una cotización.";
+const FLOWPACK = blankMessage("Hola, tengo una máquina FlowPack y quiero modernizarla con servomotores.", [
+  "Nombre o empresa",
+  "Marca o modelo",
+  "Producto que empaco",
+  "Ciudad",
+]);
 
 export default function Page() {
   return (
@@ -51,16 +57,8 @@ export default function Page() {
           <a href="#planta">En planta</a>
           <a href="#contacto">Contacto</a>
         </nav>
-        <button type="button" className="ask-top" popoverTarget="asistente" aria-label="Abrir asistente">
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-            <path
-              d="M4 4.5h16v11.5h-8.5L7 20v-4H4z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <button type="button" className="ask-top" popoverTarget="asistente" aria-label="Pregúntale a Servo">
+          <Servo />
         </button>
         <a className="btn small" href={whatsappHref(HELLO)} target="_blank" rel="noopener">
           Cotizar
