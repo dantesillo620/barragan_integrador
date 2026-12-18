@@ -1251,6 +1251,47 @@ a {
   }
 }
 
+/* 404: circuito abierto */
+.lost {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-block: 3rem;
+  background: var(--page);
+}
+.lost .wrap {
+  max-width: 40rem;
+  text-align: center;
+}
+.lost .logo {
+  margin-inline: auto;
+}
+.lost-trace {
+  display: block;
+  width: min(20rem, 100%);
+  margin: 3rem auto 2rem;
+  overflow: visible;
+}
+.lost-trace path {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 9.6;
+  stroke-linecap: round;
+}
+.lost-trace circle {
+  fill: var(--page);
+  stroke: var(--trace);
+  stroke-width: 8;
+}
+.lost .lead {
+  margin-inline: auto;
+}
+.lost .actions {
+  justify-content: center;
+  margin-top: 2rem;
+}
+
 /* contacto */
 .contact {
   position: relative;
