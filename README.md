@@ -23,6 +23,7 @@ npm run build
 | Prueba de logo (panel y lectura de la imagen) | `components/BrandStudio.tsx`, `lib/brand.ts` |
 | Servo, el asistente (respuestas, cara y mensajes) | `lib/assistant.ts`, `components/Servo.tsx`, `lib/message.ts` |
 | Modelo 3D de la envasadora | `lib/machine.ts` |
+| Fondo de circuito (pistas y pulsos) | `lib/circuit.ts`, `components/Circuit.tsx` |
 | Colores y diseño | `app/globals.css` |
 | Videos de planta | `public/video/` |
 
