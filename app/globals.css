@@ -94,47 +94,87 @@ a {
   transform: none;
 }
 
-/* botones */
+/* botones: esquinas cortadas a 45° como la pista del logo; el principal lleva
+   su pad, que se rellena al pasar el cursor como un LED que enciende */
 .btn {
+  --cut: 0.75rem;
+  --edge: var(--red);
+  --fill: var(--red);
+  --pad: radial-gradient(circle at 1.2rem 50%, transparent 0 3px, #fff 3.5px 5.5px, transparent 6px);
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3rem;
-  padding: 0.6rem 1.3rem;
-  border: 1.5px solid var(--red);
-  border-radius: 6px;
-  background: var(--red);
+  padding: 0.6rem 1.4rem 0.6rem 2.45rem;
+  border: 0;
+  background: none;
   color: #fff;
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    transform 140ms var(--ease-out),
-    background-color 160ms ease,
-    border-color 160ms ease;
+  transition: transform 140ms var(--ease-out);
+}
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(
+    var(--c) 0,
+    100% 0,
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c)) 100%,
+    0 100%,
+    0 var(--c)
+  );
+}
+/* contorno */
+.btn::before {
+  --c: var(--cut);
+  inset: 0;
+  background: var(--edge);
+  transition: background-color 160ms ease;
+}
+/* relleno, 1.5 px adentro; el corte se ajusta para que el borde diagonal mida lo mismo */
+.btn::after {
+  --c: calc(var(--cut) - 0.9px);
+  inset: 1.5px;
+  background: var(--pad), var(--fill);
+  transition: background-color 160ms ease;
 }
 .btn:active {
   transform: scale(0.97);
 }
 .btn.ghost {
-  background: var(--plate);
-  border-color: var(--ink);
+  --edge: var(--ink);
+  --fill: var(--plate);
+  --pad: none;
+  padding-left: 1.4rem;
   color: var(--ink);
 }
 .btn.small {
+  --cut: 0.6rem;
+  --pad: radial-gradient(circle at 1rem 50%, transparent 0 2.5px, #fff 3px 4.75px, transparent 5.25px);
   min-height: 2.75rem;
-  padding-inline: 1.1rem;
+  padding: 0.5rem 1.1rem 0.5rem 2.05rem;
 }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover {
-    background: var(--red-deep);
-    border-color: var(--red-deep);
+    --edge: var(--red-deep);
+    --fill: var(--red-deep);
+    --pad: radial-gradient(circle at 1.2rem 50%, #fff 0 5.5px, transparent 6px);
+  }
+  .btn.small:hover {
+    --pad: radial-gradient(circle at 1rem 50%, #fff 0 4.75px, transparent 5.25px);
   }
   .btn.ghost:hover {
-    background: #fff;
-    border-color: var(--red);
+    --edge: var(--red);
+    --fill: #fff;
+    --pad: none;
   }
 }
 .actions {
@@ -580,7 +620,10 @@ a {
   margin-top: 0.6rem;
 }
 .studio-actions .btn {
-  padding-inline: 0.5rem;
+  padding-right: 0.75rem;
+}
+.studio-actions .btn.ghost {
+  padding-left: 0.75rem;
 }
 .studio .note {
   font-size: 0.95rem;
@@ -626,14 +669,22 @@ a {
   cursor: pointer;
 }
 .controls .play {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   min-width: 7.2rem;
-  border-radius: 6px;
-  background: var(--ink);
   color: #fff;
   transition: transform 140ms var(--ease-out);
+}
+.controls .play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  clip-path: polygon(0.6rem 0, 100% 0, 100% calc(100% - 0.6rem), calc(100% - 0.6rem) 100%, 0 100%, 0 0.6rem);
 }
 .controls .play:active {
   transform: scale(0.97);
@@ -646,6 +697,28 @@ a {
 }
 .speeds button[aria-pressed="true"] {
   box-shadow: inset 0 -3px 0 var(--trace);
+}
+/* cada opcion con su LED: verde la que esta activa */
+.speeds button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.speeds button::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #b4c0bc;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.speeds button[aria-pressed="true"]::before {
+  background: var(--trace);
+  box-shadow: 0 0 0 3px rgb(63 158 43 / 0.22);
 }
 .hint {
   padding: 0.3rem 0.7rem;
@@ -1698,6 +1771,13 @@ a {
   .controls .play,
   .clip button {
     transition: background-color 160ms ease;
+  }
+}
+
+/* en celular no caben los LED junto a los controles de la maquina */
+@media (max-width: 480px) {
+  .controls .speeds button::before {
+    display: none;
   }
 }
 
