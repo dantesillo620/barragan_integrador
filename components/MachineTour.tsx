@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { BrandStudio } from "@/components/BrandStudio";
+import { Circuit } from "@/components/Circuit";
 import type { Brand } from "@/lib/brand";
 import type { Machine } from "@/lib/machine";
 
@@ -129,6 +130,7 @@ export function MachineTour({ children }: { children: React.ReactNode }) {
   return (
     <section ref={root} id="maquina" className="tour" data-status={status}>
       <div className="stage">
+        <Circuit seed={1} />
         <canvas
           ref={canvas}
           role="img"

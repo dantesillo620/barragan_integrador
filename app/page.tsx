@@ -1,4 +1,5 @@
 import { Assistant } from "@/components/Assistant";
+import { Circuit } from "@/components/Circuit";
 import { Clip } from "@/components/Clip";
 import { FlowPack } from "@/components/FlowPack";
 import { Logo } from "@/components/Logo";
@@ -64,6 +65,7 @@ export default function Page() {
       <main id="contenido">
         <MachineTour>
           <div className="hero-copy">
+            <p className="tag">Ingeniería electrónica · Guadalajara</p>
             <h1>Fabricamos la máquina que tu línea necesita</h1>
             <p>
               Diseño, electrónica y maquinado con un mismo equipo, en Guadalajara. Esta es nuestra envasadora de paletas:
@@ -81,7 +83,9 @@ export default function Page() {
         </MachineTour>
 
         <section id="planta" className="plant">
+          <Circuit seed={2} />
           <div className="wrap">
+            <p className="tag">02 · Video en planta</p>
             <h2>Así trabaja en planta</h2>
             <p className="lead">Lo que acabas de recorrer en 3D, en video y a su velocidad real.</p>
             <div className="clips">
@@ -93,9 +97,11 @@ export default function Page() {
         </section>
 
         <section id="flowpack" className="flowpack">
+          <Circuit seed={3} density={0.5} />
           <div className="wrap">
             <div className="fp-head">
               <div>
+                <p className="tag">03 · Modernización</p>
                 <h2>Tu FlowPack antigua, con servomotores</h2>
                 <p className="lead">
                   Migramos máquinas FlowPack de sistemas viejos a servomotores. Conservas tu máquina y
@@ -111,7 +117,9 @@ export default function Page() {
         </section>
 
         <section id="servicios" className="services">
+          <Circuit seed={4} />
           <div className="wrap">
+            <p className="tag">04 · Servicios</p>
             <h2>Todo lo que integra tu máquina</h2>
             <ul>
               {SERVICES.map(([title, text]) => (
@@ -132,8 +140,10 @@ export default function Page() {
         </section>
 
         <section id="contacto" className="contact">
+          <Circuit seed={5} />
           <div className="wrap split">
             <div>
+              <p className="tag">05 · Cotización</p>
               <h2>Cuéntanos qué quieres producir</h2>
               <p className="lead">Escribe lo básico y te abrimos el mensaje listo para enviar.</p>
               <QuoteForm />
