@@ -1,5 +1,5 @@
 import { Assistant } from "@/components/Assistant";
-import { Blueprint, Encoders, Scope } from "@/components/Backdrops";
+import { Blueprint, Encoders, Scope, Timing } from "@/components/Backdrops";
 import { Circuit } from "@/components/Circuit";
 import { Clip } from "@/components/Clip";
 import { FlowPack } from "@/components/FlowPack";
@@ -18,11 +18,27 @@ const SERVICES = [
   ["Envasado industrial", "Líneas que alimentan, envuelven, sellan y cortan al ritmo de tu producción."],
 ];
 
+const STEPS = [
+  ["Diagnóstico", "Vemos tu producto, tu línea o tu máquina, en planta o por video, y medimos qué necesita."],
+  ["Propuesta", "Te mandamos la cotización por escrito: qué se hace, qué se cambia y en cuánto tiempo."],
+  ["Fabricación", "Diseño, maquinado y control en nuestro taller. En una migración aprovechamos la mecánica que sigue sirviendo."],
+  ["Arranque", "Instalamos, ajustamos con tu producto y enseñamos a tus operadores a usar la máquina."],
+  ["Soporte", "Seguimos a la mano para ajustes, refacciones y cambios de formato."],
+];
+
+const DESCRIPTION =
+  "Diseño, fabricación y automatización de maquinaria industrial en Guadalajara. Migración de máquinas FlowPack antiguas a servomotores.";
+
+// Ficha que leen Google y otros buscadores. Solo datos confirmados: sin calle,
+// horario ni reseñas hasta tenerlos.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
+  "@id": `${site.url}/#negocio`,
   name: site.name,
+  description: DESCRIPTION,
   url: site.url,
+  image: `${site.url}/envasadora.jpg`,
   email: site.email,
   telephone: `+${site.phoneIntl}`,
   address: {
@@ -31,13 +47,36 @@ const jsonLd = {
     addressRegion: site.state,
     addressCountry: "MX",
   },
+  areaServed: { "@type": "State", name: site.state },
   founder: { "@type": "Person", name: "Daniel Barragán", jobTitle: "Ingeniero en electrónica" },
+  knowsAbout: [
+    "Migración de máquinas FlowPack a servomotores",
+    "Modernización de maquinaria de empaque",
+    "Diseño y fabricación de maquinaria industrial",
+    "Automatización industrial",
+    "Envasadoras de paletas",
+    "Maquinado de precisión",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Servicios",
+    itemListElement: SERVICES.map(([name, description]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name, description },
+    })),
+  },
 };
 
 const FLOWPACK = blankMessage("Hola, tengo una máquina FlowPack y quiero modernizarla con servomotores.", [
   "Nombre o empresa",
   "Marca o modelo",
   "Producto que empaco",
+  "Ciudad",
+]);
+
+const DIAGNOSIS = blankMessage("Hola, quiero pedir un diagnóstico para mi máquina o mi línea.", [
+  "Nombre o empresa",
+  "Qué máquina o proceso",
   "Ciudad",
 ]);
 
@@ -55,7 +94,12 @@ export default function Page() {
           <a href="#tu-logo">Prueba tu logo</a>
           <a href="#flowpack">FlowPack</a>
           <a href="#servicios">Servicios</a>
-          <a href="#planta">En planta</a>
+          <a className="nav-extra" href="#proceso">
+            Cómo trabajamos
+          </a>
+          <a className="nav-extra" href="#planta">
+            En planta
+          </a>
           <a href="#contacto">Contacto</a>
         </nav>
         <a className="btn small" href={whatsappHref(HELLO)} target="_blank" rel="noopener">
@@ -140,11 +184,38 @@ export default function Page() {
           </div>
         </section>
 
+        <section id="proceso" className="process">
+          <Timing />
+          <div className="wrap">
+            <p className="tag">05 · Proceso</p>
+            <h2>Cómo trabajamos</h2>
+            <p className="lead">Sabes qué sigue en cada paso, desde la primera visita hasta que la máquina produce en tu planta.</p>
+            <ol className="steps">
+              {STEPS.map(([title, text], i) => (
+                <li key={title}>
+                  <span className="step-pad" aria-hidden="true" />
+                  <span className="step-wire" aria-hidden="true">
+                    <b />
+                  </span>
+                  <p className="step-n" aria-hidden="true">
+                    Paso {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+            <a className="btn process-cta" href={whatsappHref(DIAGNOSIS)} target="_blank" rel="noopener">
+              Pedir un diagnóstico
+            </a>
+          </div>
+        </section>
+
         <section id="contacto" className="contact">
           <Circuit seed={5} />
           <div className="wrap split">
             <div>
-              <p className="tag">05 · Cotización</p>
+              <p className="tag">06 · Cotización</p>
               <h2>Cuéntanos qué quieres producir</h2>
               <p className="lead">Escribe lo básico y te abrimos el mensaje listo para enviar.</p>
               <QuoteForm />

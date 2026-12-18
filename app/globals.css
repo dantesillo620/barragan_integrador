@@ -439,6 +439,19 @@ a {
   padding: 0.65rem 0.75rem;
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
+}
+/* en pantallas medianas caben solo los enlaces principales */
+@media (max-width: 1180px) {
+  .top nav {
+    gap: 0;
+  }
+  .top nav a {
+    padding-inline: 0.6rem;
+  }
+  .top nav .nav-extra {
+    display: none;
+  }
 }
 
 /* recorrido */
@@ -1081,6 +1094,163 @@ a {
   transform: scaleX(-1);
 }
 
+/* proceso: los pasos unidos por una pista; un pulso la recorre de paso en paso */
+.process {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  background: var(--plate);
+}
+.steps {
+  --gap: 1.75rem;
+  display: grid;
+  gap: var(--gap);
+  max-width: 40rem;
+  margin-top: 3rem;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  position: relative;
+  padding-left: 3.25rem;
+}
+.steps h3 {
+  font-size: 1.25rem;
+}
+.steps li > p:last-child {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+.step-n {
+  font-family: var(--mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2a6e1c;
+  line-height: 1.9rem;
+}
+.step-pad {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0.5rem solid var(--trace);
+  border-radius: 50%;
+  background: var(--plate);
+}
+.step-wire {
+  position: absolute;
+  top: 0.95rem;
+  left: 0.65rem;
+  width: 0.6rem;
+  height: calc(100% + var(--gap));
+  overflow: hidden;
+  background: var(--trace);
+}
+.steps li:last-child .step-wire {
+  display: none;
+}
+.step-wire b {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 65%, #c4f5ad 90%, transparent);
+  transform: translateY(-100%);
+  animation: wire-y 5s linear infinite;
+}
+.steps li:nth-child(2) .step-wire b {
+  animation-delay: 1s;
+}
+.steps li:nth-child(3) .step-wire b {
+  animation-delay: 2s;
+}
+.steps li:nth-child(4) .step-wire b {
+  animation-delay: 3s;
+}
+@keyframes wire-y {
+  20%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes wire-x {
+  20%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+.process-cta {
+  margin-top: 3rem;
+}
+@media (min-width: 1000px) {
+  .steps {
+    --gap: 2rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: none;
+    margin-top: 3.5rem;
+  }
+  .steps li {
+    padding: 2.6rem 0 0;
+  }
+  .step-wire {
+    top: 0.65rem;
+    left: 0.95rem;
+    width: calc(100% + var(--gap));
+    height: 0.6rem;
+  }
+  .step-wire b {
+    background: linear-gradient(90deg, transparent 65%, #c4f5ad 90%, transparent);
+    transform: translateX(-100%);
+    animation-name: wire-x;
+  }
+}
+
+/* fondo del proceso: analizador logico, un canal por paso */
+.timing {
+  position: absolute;
+  top: clamp(4.5rem, 9vw, 8rem);
+  right: max(1.25rem, calc((100% - 76rem) / 2));
+  width: min(34rem, 42%);
+  height: 10.5rem;
+  overflow: hidden;
+  background-image: linear-gradient(90deg, #e1e8e6 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 25%);
+}
+.timing svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.timing path {
+  fill: none;
+  stroke: #c9d4d1;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.timing-cursor {
+  position: absolute;
+  inset: 0;
+  animation: sweep 9s linear infinite;
+}
+.timing-cursor::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  background: rgb(63 158 43 / 0.4);
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-2px);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
 /* contacto */
 .contact {
   position: relative;
@@ -1602,6 +1772,15 @@ a {
   .encoder-small {
     display: none;
   }
+  .timing {
+    top: 1.25rem;
+    right: -1rem;
+    width: 17rem;
+    height: 6.5rem;
+  }
+  .timing path {
+    stroke: #d6dfdc;
+  }
   .encoder {
     stroke: #e7ecea;
   }
@@ -1764,7 +1943,9 @@ a {
   .scan {
     animation: none;
   }
-  .scan {
+  .scan,
+  .step-wire b,
+  .timing-cursor {
     display: none;
   }
   .btn,

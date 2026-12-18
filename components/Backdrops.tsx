@@ -73,3 +73,25 @@ export function Blueprint() {
     </div>
   );
 }
+
+// Analizador logico: cada canal se enciende en su paso, como el proceso de
+// trabajo; el ultimo (soporte) se queda encendido.
+const CHANNELS = 5;
+const timing = Array.from({ length: CHANNELS }, (_, i) => {
+  const y = 6 + i * 38;
+  const on = 60 + i * 100;
+  return i === CHANNELS - 1 ? `M0 ${y + 24}H${on}V${y}H600` : `M0 ${y + 24}H${on}V${y}H${on + 100}V${y + 24}H600`;
+}).join("");
+
+export function Timing() {
+  return (
+    <div className="backdrop" aria-hidden="true">
+      <div className="timing">
+        <svg viewBox="0 0 600 196" preserveAspectRatio="none">
+          <path d={timing} />
+        </svg>
+        <span className="timing-cursor" />
+      </div>
+    </div>
+  );
+}
