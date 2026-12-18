@@ -1100,7 +1100,7 @@ a {
   padding-block: clamp(4.5rem, 9vw, 8rem);
   background: var(--plate);
 }
-.steps {
+.process-steps {
   --gap: 1.75rem;
   display: grid;
   gap: var(--gap);
@@ -1109,14 +1109,14 @@ a {
   padding: 0;
   list-style: none;
 }
-.steps li {
+.process-steps li {
   position: relative;
   padding-left: 3.25rem;
 }
-.steps h3 {
+.process-steps h3 {
   font-size: 1.25rem;
 }
-.steps li > p:last-child {
+.process-steps li > p:last-child {
   margin-top: 0.35rem;
   color: var(--muted);
 }
@@ -1148,7 +1148,7 @@ a {
   overflow: hidden;
   background: var(--trace);
 }
-.steps li:last-child .step-wire {
+.process-steps li:last-child .step-wire {
   display: none;
 }
 .step-wire b {
@@ -1158,13 +1158,13 @@ a {
   transform: translateY(-100%);
   animation: wire-y 5s linear infinite;
 }
-.steps li:nth-child(2) .step-wire b {
+.process-steps li:nth-child(2) .step-wire b {
   animation-delay: 1s;
 }
-.steps li:nth-child(3) .step-wire b {
+.process-steps li:nth-child(3) .step-wire b {
   animation-delay: 2s;
 }
-.steps li:nth-child(4) .step-wire b {
+.process-steps li:nth-child(4) .step-wire b {
   animation-delay: 3s;
 }
 @keyframes wire-y {
@@ -1183,13 +1183,13 @@ a {
   margin-top: 3rem;
 }
 @media (min-width: 1000px) {
-  .steps {
+  .process-steps {
     --gap: 2rem;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     max-width: none;
     margin-top: 3.5rem;
   }
-  .steps li {
+  .process-steps li {
     padding: 2.6rem 0 0;
   }
   .step-wire {

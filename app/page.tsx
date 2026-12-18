@@ -190,7 +190,7 @@ export default function Page() {
             <p className="tag">05 · Proceso</p>
             <h2>Cómo trabajamos</h2>
             <p className="lead">Sabes qué sigue en cada paso, desde la primera visita hasta que la máquina produce en tu planta.</p>
-            <ol className="steps">
+            <ol className="process-steps">
               {STEPS.map(([title, text], i) => (
                 <li key={title}>
                   <span className="step-pad" aria-hidden="true" />
