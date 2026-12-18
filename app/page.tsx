@@ -1,4 +1,5 @@
 import { Assistant } from "@/components/Assistant";
+import { Blueprint, Encoders, Scope } from "@/components/Backdrops";
 import { Circuit } from "@/components/Circuit";
 import { Clip } from "@/components/Clip";
 import { FlowPack } from "@/components/FlowPack";
@@ -83,7 +84,7 @@ export default function Page() {
         </MachineTour>
 
         <section id="planta" className="plant">
-          <Circuit seed={2} />
+          <Scope />
           <div className="wrap">
             <p className="tag">02 · Video en planta</p>
             <h2>Así trabaja en planta</h2>
@@ -97,7 +98,7 @@ export default function Page() {
         </section>
 
         <section id="flowpack" className="flowpack">
-          <Circuit seed={3} density={0.5} />
+          <Encoders />
           <div className="wrap">
             <div className="fp-head">
               <div>
@@ -117,7 +118,7 @@ export default function Page() {
         </section>
 
         <section id="servicios" className="services">
-          <Circuit seed={4} />
+          <Blueprint />
           <div className="wrap">
             <p className="tag">04 · Servicios</p>
             <h2>Todo lo que integra tu máquina</h2>

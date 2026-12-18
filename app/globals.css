@@ -185,8 +185,155 @@ a {
 .circuit[data-ready] {
   opacity: 1;
 }
-.circuit ~ .wrap {
+:is(.circuit, .backdrop) ~ .wrap {
   position: relative;
+}
+
+/* fondos que cambian por seccion */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* en planta: pantalla de osciloscopio */
+.scope {
+  --grid: rgb(125 220 94 / 0.07);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  background-position: center;
+}
+.scope-band {
+  position: absolute;
+  inset-inline: 0;
+  height: 3rem;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
+}
+.scope-top {
+  top: 1.25rem;
+}
+.scope-bottom {
+  bottom: 1.25rem;
+  height: 2.5rem;
+}
+.scope-band svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+  overflow: visible;
+  animation: scope 10s linear infinite;
+}
+.scope-bottom svg {
+  animation-duration: 16s;
+}
+.scope-band path {
+  fill: none;
+  stroke: #7ddc5e;
+  stroke-width: 2;
+  stroke-opacity: 0.55;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.scope-bottom path {
+  stroke: #b9d1c5;
+  stroke-opacity: 0.35;
+}
+@keyframes scope {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* FlowPack: discos de encoder de servomotor */
+.encoder {
+  position: absolute;
+  fill: none;
+  stroke: #dfe6e4;
+  stroke-width: 1.5;
+  animation: encoder 90s linear infinite;
+}
+.encoder-big {
+  top: -9rem;
+  right: -9rem;
+  width: 34rem;
+  height: 34rem;
+}
+.encoder-small {
+  bottom: -5rem;
+  left: -5rem;
+  width: 20rem;
+  height: 20rem;
+  animation-duration: 50s;
+  animation-direction: reverse;
+}
+.encoder-slots {
+  stroke-width: 14;
+  stroke-dasharray: 1 1;
+}
+.encoder-index {
+  stroke-width: 8;
+  stroke-dasharray: 1 7;
+}
+@keyframes encoder {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* servicios: plano tecnico */
+.blueprint {
+  background-image: radial-gradient(circle, #c3cdca 1px, transparent 1.6px);
+  background-size: 1.5rem 1.5rem;
+  mask-image: linear-gradient(90deg, #000 0 8%, rgb(0 0 0 / 0.25) 30% 70%, #000 92%);
+}
+.mark {
+  position: absolute;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0 solid #9fb0aa;
+}
+.mark-tl {
+  top: 1.5rem;
+  left: 1.5rem;
+  border-width: 2px 0 0 2px;
+}
+.mark-tr {
+  top: 1.5rem;
+  right: 1.5rem;
+  border-width: 2px 2px 0 0;
+}
+.mark-bl {
+  bottom: 1.5rem;
+  left: 1.5rem;
+  border-width: 0 0 2px 2px;
+}
+.mark-br {
+  bottom: 1.5rem;
+  right: 1.5rem;
+  border-width: 0 2px 2px 0;
+}
+.scan {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent calc(100% - 9rem),
+    rgb(63 158 43 / 0.07) calc(100% - 2px),
+    rgb(63 158 43 / 0.45) calc(100% - 2px)
+  );
+  transform: translateY(-100%);
+  animation: scan 11s linear infinite;
+}
+@keyframes scan {
+  75%,
+  100% {
+    transform: translateY(10%);
+  }
 }
 .circuit-traces path {
   fill: none;
@@ -1365,6 +1512,30 @@ a {
   .hero-copy .tag {
     display: none;
   }
+  .scope-top {
+    top: 0.75rem;
+    height: 2.25rem;
+  }
+  .scope-bottom {
+    bottom: 0.75rem;
+    height: 2rem;
+  }
+  .encoder-big {
+    top: -6rem;
+    right: -8rem;
+    width: 20rem;
+    height: 20rem;
+  }
+  .encoder-small {
+    display: none;
+  }
+  .encoder {
+    stroke: #e7ecea;
+  }
+  .mark {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
   .top {
     gap: 0.5rem;
   }
@@ -1513,6 +1684,14 @@ a {
     animation: none !important;
   }
   .circuit-pulses {
+    display: none;
+  }
+  .scope-band svg,
+  .encoder,
+  .scan {
+    animation: none;
+  }
+  .scan {
     display: none;
   }
   .btn,
