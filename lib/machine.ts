@@ -979,7 +979,7 @@ export function createMachine(canvas: HTMLCanvasElement, reducedMotion: boolean)
   const tgt = new THREE.Vector3();
 
   const placeCamera = () => {
-    const i = Math.min(VIEWS.length - 2, Math.floor(cam.p));
+    const i = clamp(Math.floor(cam.p), 0, VIEWS.length - 2);
     const a = VIEWS[i];
     const b = VIEWS[i + 1];
     const t = smooth(0.12, 0.88, cam.p - i);
@@ -1028,7 +1028,9 @@ export function createMachine(canvas: HTMLCanvasElement, reducedMotion: boolean)
 
   const tick = (now: number) => {
     const raw = (now - last) / 1000;
-    const dt = Math.min(0.05, raw);
+    // la marca de tiempo del cuadro puede llegar un poco antes que la ultima medida:
+    // un dt negativo empujaria la camara fuera de las vistas
+    const dt = Math.min(0.05, Math.max(0, raw));
     last = now;
     const k = 1 - Math.exp(-dt * 6);
     rate += ((paused ? 0 : speed) - rate) * (1 - Math.exp(-dt * 5));

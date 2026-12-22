@@ -23,6 +23,7 @@ npm run build
 | Prueba de logo (panel y lectura de la imagen) | `components/BrandStudio.tsx`, `lib/brand.ts` |
 | Servo, el asistente (respuestas, cara y mensajes) | `lib/assistant.ts`, `components/Servo.tsx`, `lib/message.ts` |
 | Aviso de Servo que se asoma al hacer scroll (textos y cuántas veces sale) | `components/ServoNudge.tsx` |
+| Dibujo del cambio de formato (textos) | `components/Formato.tsx`; el dibujo es `public/hairline/formato.js` sobre el motor Hairline (MIT, `public/hairline/LICENSE.txt`) |
 | Modelo 3D de la envasadora | `lib/machine.ts` |
 | Fondos animados (circuito, osciloscopio, encoder, plano, analizador lógico) | `lib/circuit.ts`, `components/Circuit.tsx`, `components/Backdrops.tsx` |
 | Colores y diseño | `app/globals.css` |

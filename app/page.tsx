@@ -3,6 +3,7 @@ import { Blueprint, Encoders, Scope, Timing } from "@/components/Backdrops";
 import { Circuit } from "@/components/Circuit";
 import { Clip } from "@/components/Clip";
 import { FlowPack } from "@/components/FlowPack";
+import { Formato } from "@/components/Formato";
 import { Logo } from "@/components/Logo";
 import { MachineTour } from "@/components/MachineTour";
 import { QuoteForm } from "@/components/QuoteForm";
@@ -169,6 +170,7 @@ export default function Page() {
               </a>
             </div>
             <FlowPack />
+            <Formato />
           </div>
         </section>
 
