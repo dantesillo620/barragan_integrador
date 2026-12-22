@@ -6,6 +6,7 @@ import { FlowPack } from "@/components/FlowPack";
 import { Formato } from "@/components/Formato";
 import { Logo } from "@/components/Logo";
 import { MachineTour } from "@/components/MachineTour";
+import { MobileMenu } from "@/components/MobileMenu";
 import { QuoteForm } from "@/components/QuoteForm";
 import { ServoNudge } from "@/components/ServoNudge";
 import { blankMessage, HELLO } from "@/lib/message";
@@ -20,7 +21,8 @@ const SERVICES = [
   ["Envasado industrial", "Líneas que alimentan, envuelven, sellan y cortan al ritmo de tu producción."],
 ];
 
-const FOOT_LINKS = [
+/** Enlaces del menú de celular y del pie. */
+const LINKS = [
   ["Recorrido 3D", "#carga"],
   ["Prueba tu logo", "#tu-logo"],
   ["FlowPack", "#flowpack"],
@@ -117,7 +119,14 @@ export default function Page() {
         <a className="btn small" href={whatsappHref(HELLO)} target="_blank" rel="noopener">
           Cotizar
         </a>
+        <button type="button" className="btn ghost small mob-btn" popoverTarget="menu" aria-label="Menú">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path className="mob-bars" d="M3 6h18M3 12h18M3 18h18" />
+            <path className="mob-x" d="M5 5l14 14M19 5L5 19" />
+          </svg>
+        </button>
       </header>
+      <MobileMenu links={LINKS} />
 
       <main id="contenido">
         <MachineTour>
@@ -126,7 +135,7 @@ export default function Page() {
             <h1>Fabricamos la máquina que tu línea necesita</h1>
             <p>
               Diseño, electrónica y maquinado con un mismo equipo, en Guadalajara. Esta es nuestra envasadora de paletas:
-              baja para recorrerla por estaciones o <a href="#tu-logo">pruébala con tu logo</a>.
+              recórrela por estaciones o <a href="#tu-logo">pruébala con tu logo</a>.
             </p>
             <div className="actions">
               <a className="btn" href={whatsappHref(HELLO)} target="_blank" rel="noopener">
@@ -136,6 +145,9 @@ export default function Page() {
                 Ver cómo funciona
               </a>
             </div>
+            <a className="hero-fp" href="#flowpack">
+              <b>¿Tienes una FlowPack antigua?</b> <span>Modernízala</span>
+            </a>
           </div>
         </MachineTour>
 
@@ -267,7 +279,7 @@ export default function Page() {
           <nav className="foot-col" aria-labelledby="pie-sitio">
             <h2 id="pie-sitio">Sitio</h2>
             <ul>
-              {FOOT_LINKS.map(([label, href]) => (
+              {LINKS.map(([label, href]) => (
                 <li key={href}>
                   <a href={href}>{label}</a>
                 </li>

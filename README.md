@@ -19,6 +19,8 @@ npm run build
 | --- | --- |
 | Teléfono, correo y nombre | `lib/site.ts` |
 | Textos de servicios y secciones | `app/page.tsx` |
+| Menú de celular | `components/MobileMenu.tsx`; los enlaces son `LINKS` en `app/page.tsx` |
+| Formulario de cotización (preguntas según lo que piden) | `components/QuoteForm.tsx`; las opciones son `NEEDS` en `lib/site.ts` |
 | Textos de las seis estaciones | `components/MachineTour.tsx` |
 | Prueba de logo (panel y lectura de la imagen) | `components/BrandStudio.tsx`, `lib/brand.ts` |
 | Servo, el asistente (respuestas, cara y mensajes) | `lib/assistant.ts`, `components/Servo.tsx`, `lib/message.ts` |

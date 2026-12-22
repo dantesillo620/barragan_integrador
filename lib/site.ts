@@ -19,7 +19,8 @@ export const NEEDS = [
   "Automatizar un proceso",
   "Integración electrónica",
   "Maquinado de precisión",
-];
+] as const;
+export type Need = (typeof NEEDS)[number];
 
 export const telHref = `tel:+${site.phoneIntl}`;
 export const whatsappHref = (text: string) =>

@@ -45,6 +45,7 @@ export function ServoNudge() {
     const used = new Set<string>();
     const waits = new Map<string, ReturnType<typeof setTimeout>>();
     let moodTimer: ReturnType<typeof setTimeout>;
+    let quoting = false; // el formulario esta a la vista
 
     const hide = () => {
       clearTimeout(hideTimer.current);
@@ -59,7 +60,7 @@ export function ServoNudge() {
       const m = read();
       const now = Date.now();
       if (m.off || m.count >= MAX || now - m.last < GAP_MS || used.has(id)) return;
-      if (chat?.matches(":popover-open")) return;
+      if (quoting || chat?.matches(":popover-open")) return;
       if (document.activeElement?.matches("input, textarea, select")) return;
       used.add(id);
       save({ ...m, count: m.count + 1, last: now });
@@ -88,6 +89,14 @@ export function ServoNudge() {
       if (el) io.observe(el);
     }
 
+    // En el formulario se quita: taparia el boton de enviar.
+    const formIo = new IntersectionObserver(([e]) => {
+      quoting = e.isIntersecting;
+      if (quoting) hide();
+    });
+    const form = document.querySelector(".quote");
+    if (form) formIo.observe(form);
+
     // De regreso en el recorrido 3D se esconde para no tapar sus controles.
     const onScroll = () => {
       if (first && window.scrollY < first.offsetTop - window.innerHeight * 0.5) hide();
@@ -104,6 +113,7 @@ export function ServoNudge() {
 
     return () => {
       io.disconnect();
+      formIo.disconnect();
       waits.forEach(clearTimeout);
       clearTimeout(moodTimer);
       clearTimeout(hideTimer.current);
