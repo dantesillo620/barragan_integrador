@@ -1073,6 +1073,8 @@ export function createMachine(canvas: HTMLCanvasElement, reducedMotion: boolean)
 
   return {
     setProgress(p) {
+      // ScrollTrigger puede mandar NaN al recargar, antes de medir la seccion
+      if (!Number.isFinite(p)) return;
       const next = clamp(p, 0, 1) * (VIEWS.length - 1);
       const target = reducedMotion ? Math.round(next) : next;
       if (Math.round(target) !== Math.round(goal.p)) goal.yaw = goal.pitch = 0;

@@ -6,6 +6,7 @@ import { FlowPack } from "@/components/FlowPack";
 import { Logo } from "@/components/Logo";
 import { MachineTour } from "@/components/MachineTour";
 import { QuoteForm } from "@/components/QuoteForm";
+import { ServoNudge } from "@/components/ServoNudge";
 import { blankMessage, HELLO } from "@/lib/message";
 import { mailHref, site, telHref, whatsappHref } from "@/lib/site";
 
@@ -16,6 +17,16 @@ const SERVICES = [
   ["Integración electrónica", "Tableros, control y potencia que se entienden entre sí y con los equipos que ya tienes."],
   ["Maquinado de precisión", "Piezas y refacciones a la medida, como los rodillos con cavidades de la envasadora."],
   ["Envasado industrial", "Líneas que alimentan, envuelven, sellan y cortan al ritmo de tu producción."],
+];
+
+const FOOT_LINKS = [
+  ["Recorrido 3D", "#carga"],
+  ["Prueba tu logo", "#tu-logo"],
+  ["FlowPack", "#flowpack"],
+  ["Servicios", "#servicios"],
+  ["Cómo trabajamos", "#proceso"],
+  ["En planta", "#planta"],
+  ["Cotización", "#contacto"],
 ];
 
 const STEPS = [
@@ -238,11 +249,68 @@ export default function Page() {
       </main>
 
       <footer className="foot">
-        <div className="wrap">
-          <p>© {new Date().getFullYear()} Barragán Integrador</p>
+        <div className="foot-edge" aria-hidden="true">
+          <span />
+        </div>
+        <div className="wrap foot-grid">
+          <div className="foot-brand">
+            <a className="foot-badge" href="#maquina" aria-label="Barragán Integrador, volver al inicio">
+              <Logo className="foot-logo" />
+            </a>
+            <p>Diseño, fabricación y automatización de maquinaria industrial. Taller en {site.city}, {site.state}.</p>
+            <a className="btn small" href={whatsappHref(HELLO)} target="_blank" rel="noopener">
+              Cotizar por WhatsApp
+            </a>
+          </div>
+          <nav className="foot-col" aria-labelledby="pie-sitio">
+            <h2 id="pie-sitio">Sitio</h2>
+            <ul>
+              {FOOT_LINKS.map(([label, href]) => (
+                <li key={href}>
+                  <a href={href}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="foot-col">
+            <h2>Servicios</h2>
+            <ul>
+              {SERVICES.map(([title]) => (
+                <li key={title}>{title}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="foot-col">
+            <h2>Contacto</h2>
+            <ul>
+              <li>
+                <a href={whatsappHref(HELLO)} target="_blank" rel="noopener">
+                  WhatsApp {site.phone}
+                </a>
+              </li>
+              <li>
+                <a href={telHref}>Llamar al {site.phone}</a>
+              </li>
+              <li>
+                <a href={mailHref("Cotización", HELLO)}>{site.email}</a>
+              </li>
+              <li>
+                {site.engineer}, {site.city}
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="wrap foot-base">
+          <p>
+            © {new Date().getFullYear()} {site.name} · Hecho en {site.city}
+          </p>
           <p>El modelo 3D es ilustrativo.</p>
+          <p className="foot-silk" aria-hidden="true">
+            BI-01 · REV {new Date().getFullYear()}
+          </p>
         </div>
       </footer>
+      <ServoNudge />
       <Assistant />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>

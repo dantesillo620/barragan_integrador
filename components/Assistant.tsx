@@ -104,7 +104,11 @@ export function Assistant() {
     <>
       <button type="button" className="ask-float" popoverTarget="asistente" aria-label="Pregúntale a Servo">
         <Servo />
-        <span>Pregúntale a Servo</span>
+        <span className="ask-text">
+          Pregúntale a Servo
+          <small>Responde al instante</small>
+        </span>
+        <i className="ask-led" aria-hidden="true" />
       </button>
       <div
         ref={panel}
